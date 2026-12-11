@@ -1,5 +1,4 @@
- 0225 BEC report
- · MD
+
 
 # Incident Report: IR-2026-0225-BEC
  
