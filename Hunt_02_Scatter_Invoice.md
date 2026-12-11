@@ -148,3 +148,5 @@ All times are 2026-02-25 UTC.
 **Other Cloud Activity:** 22:07:16, OneDrive FileAccessed. 22:09:17 to 22:10:33, SharePoint and OfficeHome activity.
  
 **End of Session:** 22:31:19, last sign-in in the session.
+
+<img width="1000" alt="image" src="https://github.com/mackloeks/Project_Images/blob/main/mitre-attack-table.png">
