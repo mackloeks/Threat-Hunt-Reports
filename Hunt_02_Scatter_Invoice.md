@@ -59,22 +59,34 @@ The compromised account is m.smith@lognpacific.org. The account j.reynolds@lognp
 
  
 **Device and policy checks.** The attacker's device (Linux/Firefox, unmanaged) differs from Mark's baseline (Windows/Edge, managed). ConditionalAccessStatus was notApplied on all four successful attacker rows checked, so no policy challenged or blocked an unmanaged device from a foreign IP.
+
+<img width="1000" alt="image" src="https://github.com/mackloeks/Project_Images/blob/main/devices.png">
  
 **Mailbox access.** At 21:56:24, 14 seconds after MFA completed, the first logged action was MailItemsAccessed. The sign-in table records the first successful sign-in row later, at 21:59:52. Because of this ordering, the mailbox events are the earlier evidence of access, and the difference was not investigated further.
  
-**Persistence and defense evasion.** At 22:02:33 the attacker created an inbox rule named "." that forwards mail containing finance keywords to insights@duck.com. At 22:03:59, 86 seconds later, a second rule named ".." was created to delete mail containing security-related keywords. Both rules were set to stop processing further rules. Each rule name is a single or double punctuation mark, which makes them hard to notice in mailbox settings. The rule configuration doesn't prove that any mail was actually forwarded or deleted.
+ <img width="1000" alt="image" src="https://github.com/mackloeks/Project_Images/blob/main/inbox_rule.png">
  
+**Persistence and defense evasion.** At 22:02:33 the attacker created an inbox rule named "." that forwards mail containing finance keywords to insights@duck.com. At 22:03:59, 86 seconds later, a second rule named ".." was created to delete mail containing security-related keywords. Both rules were set to stop processing further rules. Each rule name is a single or double punctuation mark, which makes them hard to notice in mailbox settings. The rule configuration doesn't prove that any mail was actually forwarded or deleted.
+
+<img width="1000" alt="image" src="https://github.com/mackloeks/Project_Images/blob/main/inbox_rule_named.png">
+
 **Business email compromise.** At 22:06:39 an email with the subject "RE: Invoice" was sent from m.smith@lognpacific.org, from 205.147.16.190, to j.reynolds@lognpacific.org. EmailEvents shows it as intra-org and delivered. This proves send and delivery. It doesn't prove that the recipient acted on it, and the financial impact comes from the bank's report, not from these logs. The message body and attachments were not examined.
+
+ <img width="1000" alt="image" src="https://github.com/mackloeks/Project_Images/blob/main/invoice.png">
  
 **Other cloud activity.** At 22:07:16 a FileAccessed event on OneDrive was logged from the attacker IP, followed by SharePoint and OfficeHome activity between 22:09:17 and 22:10:33. The final sign-in in the session was at 22:31:19.
- 
+
+ <img width="1000" alt="image" src="https://github.com/mackloeks/Project_Images/blob/main/files_accessed.png">
+  
 **Session correlation.** One session ID, 00225cfa-a0ff-fb46-a079-5d152fcdf72a, covers 34 sign-in events between 21:54:24 and 22:31:19. It connects the sign-ins, inbox rules and mail activity to a single attacker session of about 39 minutes. The hunt platform lists the attacker's activity as beginning at 21:44, which we have not matched to a log row.
- 
+
+  <img width="1000" alt="image" src="https://github.com/mackloeks/Project_Images/blob/main/session_id.png">
+  
 **Attribution.** The combination of valid-account abuse, MFA fatigue, inbox rules and internal invoice fraud matches the known behavior of Scattered Spider (UNC3944). The platform accepted this. It is a pattern match, not identification.
  
 ## Containment Times
  
-The hunt data does not record when containment actions were taken, so no containment times can be stated. What the evidence does show is that the attacker's last sign-in was logged at 2026-02-25T22:31:19Z, and per the hunt brief LogN Pacific received an urgent call about a large financial transaction on 26 February 2026. The exact time of that call is not recorded. The containment steps below are the recommended order, and the response lead should add real times if they exist: revoke sessions and block sign-in [time], export then delete the inbox rules "." and ".." [time], block outbound mail to insights@duck.com [time], warn finance through a verified channel [time].
+The hunt data does not record when containment actions were taken, so no containment times can be stated. What the evidence does show is that the attacker's last sign-in was logged at 2026-02-25T22:31:19Z, and per the hunt brief LogN Pacific received an urgent call about a large financial transaction on 26 February 2026. The exact time of that call is not recorded. The containment steps below are the recommended order, and the response lead should add real times if they exist: revoke sessions and block sign-in , export then delete the inbox rules "." and ".." , block outbound mail to insights@duck.com , warn finance through a verified channel [time].
  
 ## Eradication Times
  
