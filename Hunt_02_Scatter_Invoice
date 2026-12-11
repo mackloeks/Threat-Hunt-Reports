@@ -55,7 +55,7 @@ The compromised account is m.smith@lognpacific.org. The account j.reynolds@lognp
  
 **Initial access.** Mark's sign-ins normally come from 172.175.65.103 on Windows 10 with Edge. At 21:52:24 a password was accepted from 205.147.16.190, followed by an MFA challenge at 21:52:26. SigninLogs then shows MFA-required rows (error 50074) at 21:54:24 and 22:24:32, which are the two genuine MFA challenges we counted. MFA completed at 21:56:10. This is consistent with MFA fatigue, where repeated push prompts lead a user to approve one. Mark has said he denied prompts and then approved one to stop them. That is his statement and is not shown in telemetry. The logs do not show how the attacker obtained the password.
  
-
+<img width="1000" alt="image" src="https://github.com/mackloeks/Project_Images/blob/main/error_code.png">
 
  
 **Device and policy checks.** The attacker's device (Linux/Firefox, unmanaged) differs from Mark's baseline (Windows/Edge, managed). ConditionalAccessStatus was notApplied on all four successful attacker rows checked, so no policy challenged or blocked an unmanaged device from a foreign IP.
